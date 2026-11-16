@@ -380,6 +380,33 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 .z-button.btn-delete:hover, .z-button:has(.z-icon-Delete):not(.login-btn):not(.z-toolbarbutton):hover { background: var(--at-mandatory-bg) !important; }
 .z-button.btn-delete [class^="z-icon-"]:before, .z-button:has(.z-icon-Delete):not(.login-btn):not(.z-toolbarbutton) [class^="z-icon-"]:before { color: var(--at-danger) !important; }
 
+<%-- botones de formularios de parametros (Seleccion) y barras de Anexos: siempre neutros;
+     icono oscuro si activo, gris si desactivado (portado de v1.0.2) --%>
+.z-groupbox .grid-layout .z-button, .z-groupbox .grid-layout .z-button:focus, .z-groupbox .grid-layout .z-datebox-button,
+.z-toolbar .z-toolbar-content .z-button, .z-toolbar .z-toolbar-content .z-button:focus,
+.z-toolbar .z-toolbar-popup .z-button, .z-toolbar .z-toolbar-popup .z-button:focus {
+	background: var(--at-surface) !important; background-image: none !important; border-color: var(--at-border-strong) !important;
+	color: var(--at-text) !important; opacity: 1 !important; box-shadow: none !important;
+}
+.z-groupbox .grid-layout .z-toolbarbutton { border-color: transparent !important; background: transparent !important; }
+.z-groupbox .grid-layout .z-button:not([disabled]):hover, .z-groupbox .grid-layout .z-toolbarbutton:not([disabled]):hover, .z-groupbox .grid-layout .z-datebox-button:hover,
+.z-toolbar .z-toolbar-content .z-button:not([disabled]):hover, .z-toolbar .z-toolbar-popup .z-button:not([disabled]):hover { background: var(--at-hover) !important; color: var(--at-strong) !important; }
+.z-groupbox .grid-layout .z-button [class*="z-icon-"], .z-groupbox .grid-layout .z-button [class*="z-icon-"]:before,
+.z-groupbox .grid-layout .z-toolbarbutton [class*="z-icon-"], .z-groupbox .grid-layout .z-toolbarbutton [class*="z-icon-"]:before,
+.z-groupbox .grid-layout .z-datebox-button [class*="z-icon-"], .z-groupbox .grid-layout .z-datebox-button [class*="z-icon-"]:before,
+.z-toolbar .z-toolbar-content .z-button [class*="z-icon-"], .z-toolbar .z-toolbar-content .z-button [class*="z-icon-"]:before,
+.z-toolbar .z-toolbar-popup .z-button [class*="z-icon-"], .z-toolbar .z-toolbar-popup .z-button [class*="z-icon-"]:before { color: var(--at-text) !important; }
+.z-groupbox .grid-layout .z-button[disabled], .z-groupbox .grid-layout .z-toolbarbutton[disabled], .z-groupbox .grid-layout .z-datebox-disabled .z-datebox-button,
+.z-toolbar .z-toolbar-content .z-button[disabled], .z-toolbar .z-toolbar-popup .z-button[disabled] {
+	background: var(--at-surface-muted) !important; background-image: none !important; border-color: var(--at-border) !important;
+	color: var(--at-disabled) !important; opacity: 1 !important; cursor: default !important;
+}
+.z-groupbox .grid-layout .z-button[disabled] [class*="z-icon-"], .z-groupbox .grid-layout .z-button[disabled] [class*="z-icon-"]:before,
+.z-groupbox .grid-layout .z-toolbarbutton[disabled] [class*="z-icon-"], .z-groupbox .grid-layout .z-toolbarbutton[disabled] [class*="z-icon-"]:before,
+.z-groupbox .grid-layout .z-datebox-disabled .z-datebox-button [class*="z-icon-"], .z-groupbox .grid-layout .z-datebox-disabled .z-datebox-button [class*="z-icon-"]:before,
+.z-toolbar .z-toolbar-content .z-button[disabled] [class*="z-icon-"], .z-toolbar .z-toolbar-content .z-button[disabled] [class*="z-icon-"]:before,
+.z-toolbar .z-toolbar-popup .z-button[disabled] [class*="z-icon-"], .z-toolbar .z-toolbar-popup .z-button[disabled] [class*="z-icon-"]:before { color: var(--at-disabled) !important; }
+
 .z-button-os, .z-button-os:hover { background: transparent; border: none; box-shadow: none; }
 .btn-sorttab { box-shadow: none; text-shadow: none; border-radius: var(--at-radius); }
 .confirm-panel .z-button { margin: 0 3px; }
@@ -453,27 +480,26 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 .login-box-header-txt { display: none !important; }
 .login-box-header-logo { text-align: center; padding-bottom: 18px !important; }
 .login-box-header-logo img { max-height: 90px; max-width: 260px; width: auto; height: auto; object-fit: contain; }
-<%-- etiquetas sobre el campo --%>
-.login-box-body td.login-label, .login-box-body td.login-field { display: block; width: 100% !important; text-align: left; box-sizing: border-box; padding: 2px 0 !important; }
-.login-box-body td.login-label { padding-top: 10px !important; }
-<%-- el core envuelve la etiqueta en un div con style="text-align: right"; al apilar sobre el campo va a la izquierda --%>
-.login-box-body td.login-label > div, .login-box-body td.login-label .z-div, .login-box-body td.login-label > .z-label { text-align: left !important; display: block; }
-.login-label .z-label { color: var(--at-text-2) !important; font-weight: 600; font-size: 12px; }
-.login-box-body td.login-field .z-datebox, .login-box-body td.login-field .z-combobox, .login-box-body td.login-field .z-datebox-input { width: 100% !important; box-sizing: border-box; }
-.login-box-body td.login-field .z-datebox-input { height: 38px; padding: 0 12px; font-size: 14px; }
-.login-box-body td.login-field .z-datebox-button { height: 38px; width: 34px; display: inline-flex; align-items: center; justify-content: center; margin-left: -34px; position: relative; }
+<%-- etiqueta a la izquierda del campo, en la misma fila (layout del core) --%>
+.login-box-body { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+.login-box-body td.login-label { width: 38%; text-align: right; padding: 0 12px 0 0 !important; vertical-align: middle; white-space: nowrap; }
+.login-box-body td.login-field { width: 62%; text-align: left; padding: 0 !important; vertical-align: middle; }
+.login-label .z-label { color: var(--at-text-2) !important; font-weight: 500; font-size: 13px; }
+.login-box-body td.login-field .z-datebox, .login-box-body td.login-field .z-combobox, .login-box-body td.login-field .z-bandbox { width: 100% !important; box-sizing: border-box; display: inline-flex; align-items: center; }
+.login-box-body td.login-field .z-combobox-input, .login-box-body td.login-field .z-datebox-input, .login-box-body td.login-field .z-bandbox-input { flex: 1; min-width: 0; }
+.login-box-body td.login-field .z-combobox-button, .login-box-body td.login-field .z-datebox-button { width: 30px; margin-left: -30px; height: 36px; display: inline-flex; align-items: center; justify-content: center; position: relative; }
 .login-field input:not([type="checkbox"]), .login-field .z-combobox-input, .login-field .z-textbox, .login-field .z-combobox {
 	width: 100% !important; box-sizing: border-box;
 }
-.login-field input:not([type="checkbox"]), .login-field .z-combobox-input, .login-field .z-textbox {
-	height: 38px; padding: 0 12px; font-size: 14px; border: 1px solid var(--at-border-strong) !important; border-radius: var(--at-radius) !important;
+.login-field input:not([type="checkbox"]), .login-field .z-combobox-input, .login-field .z-textbox, .login-field .z-datebox-input {
+	height: 36px; padding: 0 12px; font-size: 14px; border: 1px solid var(--at-border-strong) !important; border-radius: var(--at-radius) !important;
 }
 .login-field input[type="checkbox"] { accent-color: var(--at-strong); width: 16px; height: 16px; margin: 0; vertical-align: middle; }
 .login-field input[type="checkbox"]:focus { box-shadow: 0 0 0 3px var(--at-soft); border-radius: 3px; }
 .login-field .z-checkbox { display: inline-flex; align-items: center; gap: 8px; }
 .login-field .z-checkbox-content, .login-field .z-checkbox-content .z-label { font-size: 13px; color: var(--at-text); }
-.login-box-body td.login-field:has(.z-checkbox) { padding-top: 6px !important; }
-.login-box-body td.login-field:has(.z-a) { padding-top: 10px !important; }
+.login-box-body td.login-field:has(.z-checkbox) { padding-top: 4px !important; }
+.login-box-body td.login-field:has(.z-a) { padding-top: 6px !important; }
 .login-box-body .z-a { font-size: 13px; font-weight: 500; text-decoration: none; }
 .login-box-body .z-a:hover { text-decoration: underline; }
 .login-box-footer { height: auto; }
