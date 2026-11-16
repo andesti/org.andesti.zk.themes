@@ -456,7 +456,12 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 <%-- etiquetas sobre el campo --%>
 .login-box-body td.login-label, .login-box-body td.login-field { display: block; width: 100% !important; text-align: left; box-sizing: border-box; padding: 2px 0 !important; }
 .login-box-body td.login-label { padding-top: 10px !important; }
+<%-- el core envuelve la etiqueta en un div con style="text-align: right"; al apilar sobre el campo va a la izquierda --%>
+.login-box-body td.login-label > div, .login-box-body td.login-label .z-div, .login-box-body td.login-label > .z-label { text-align: left !important; display: block; }
 .login-label .z-label { color: var(--at-text-2) !important; font-weight: 600; font-size: 12px; }
+.login-box-body td.login-field .z-datebox, .login-box-body td.login-field .z-combobox, .login-box-body td.login-field .z-datebox-input { width: 100% !important; box-sizing: border-box; }
+.login-box-body td.login-field .z-datebox-input { height: 38px; padding: 0 12px; font-size: 14px; }
+.login-box-body td.login-field .z-datebox-button { height: 38px; width: 34px; display: inline-flex; align-items: center; justify-content: center; margin-left: -34px; position: relative; }
 .login-field input:not([type="checkbox"]), .login-field .z-combobox-input, .login-field .z-textbox, .login-field .z-combobox {
 	width: 100% !important; box-sizing: border-box;
 }
@@ -473,11 +478,14 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 .login-box-body .z-a:hover { text-decoration: underline; }
 .login-box-footer { height: auto; }
 .login-box-footer .confirm-panel, .login-box-footer-pnl { width: 100% !important; margin: 0; padding-top: 22px !important; }
-.login-box-footer .confirm-panel { display: flex; align-items: center; gap: 10px; }
-.login-box-footer .confirm-panel-right, .login-box-footer .confirm-panel-left { float: none; display: flex; align-items: center; gap: 10px; flex: 1; }
+.login-box-footer .confirm-panel { display: flex; align-items: center; gap: 10px; width: 100% !important; box-sizing: border-box; }
+.login-box-footer .confirm-panel-right, .login-box-footer .confirm-panel-left { float: none; display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.login-box-footer .confirm-panel-left:empty { display: none; }
 .login-btn, .login-btn.z-button { height: 40px; min-height: 40px; padding: 0 20px !important; border-radius: var(--at-radius) !important; font-size: 14px; font-weight: 600; }
 <%-- el boton OK va ancho y con el texto de su tooltip (idioma del usuario) junto al icono --%>
-.login-btn.btn-ok.z-button, .login-btn.z-button:has(.z-icon-Ok) { flex: 1; width: 100%; justify-content: center; }
+.login-btn.btn-ok.z-button, .login-btn.z-button:has(.z-icon-Ok) { flex: 1 1 auto; min-width: 140px; justify-content: center; }
+.login-btn.btn-cancel.z-button, .login-btn.z-button:has(.z-icon-Cancel) { flex: 0 0 auto; white-space: nowrap; }
+<%-- si el boton OK viene solo con icono, se agrega el texto de su tooltip (vacio si no lo tiene) --%>
 .login-btn.btn-ok.z-button::after, .login-btn.z-button:has(.z-icon-Ok)::after { content: attr(title); margin-left: 8px; font-size: 14px; font-weight: 600; color: #fff; }
 .login-btn.z-button:has(.z-icon-Help), .login-btn.btn-help.z-button { width: 40px; min-width: 40px; padding: 0 !important; justify-content: center; }
 .login-box-footer .login-btn.btn-ok.z-button, .login-btn.z-button:has(.z-icon-Ok) {
