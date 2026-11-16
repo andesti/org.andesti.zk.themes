@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Panel izquierdo del login (compartido): imagen a pantalla completa
+  (CSS .login-west-panel, SysConfig ZK_LOGIN_SIDE_IMAGE) con un pie de marca.
+-->
+<zk>
+	<div sclass="login-brand-panel">
+		<div sclass="login-brand-content">
+			<div sclass="login-brand-tagline">Aumenta la productividad de tu empresa.</div>
+			<div sclass="login-brand-sub">ERP iDempiere · implementado y soportado por AndesTI</div>
+		</div>
+	</div>
+</zk>

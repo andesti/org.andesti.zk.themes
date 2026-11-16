@@ -1,117 +1,130 @@
-# Temas AndesTI para iDempiere v13
+# Temas AndesTI para iDempiere 13 (v2.0)
 
-Conjunto de temas ZK nombrados (no sobreescriben el tema del core). Cada uno es un
-*fragment* de `org.adempiere.ui.zk` que aporta su propia carpeta `web/theme/{nombre}/`.
-Se activan por configuración (`ZK_THEME`) y **conviven** en la misma instancia — incluso
-se puede asignar un tema distinto por Cliente (tenant). El `iceblue_c` del core queda
-intacto como default/fallback.
+Bundle único (`org.andesti.zk.themes`) con **7 temas ZK nombrados** que conviven con el
+`iceblue_c` del core. Se activan por `ZK_THEME` (nivel System o por Cliente/tenant).
 
-> Base: iDempiere **v13** (iceblue_c v13). Fuente: Inter/Nunito + paleta por tema.
-
----
-
-## 1. Catálogo de temas
-
-| Bundle | Nombre de tema (`ZK_THEME`) | Paleta |
-|---|---|---|
-| `org.andesti.zk.theme.teal`     | `andesti_teal`     | Atlas teal (turquesa `#27b1ae` + azul `#136f9a`) |
-| `org.andesti.zk.theme.orange`   | `andesti_orange`   | Naranja `#ed7132` |
-| `org.andesti.zk.theme.platinum` | `andesti_platinum` | Azul acero `#6096ba` / dusk `#274c77` |
-| `org.andesti.zk.theme.charcoal` | `andesti_charcoal` | Monocromo gris `#595959` |
-| `org.andesti.zk.theme.almond`   | `andesti_almond`   | Cálido tierra `#b08968` |
-| `org.andesti.zk.theme.red`      | `andesti_red`      | Rojo/naranja `#f94144` → `#f3722c` |
-
-Comunes a todos: tipografía, campos planos (editables blancos / bloqueados grises),
-headers de grilla neutros, zebra striping, login de pantalla partida (imagen a la
-izquierda), y botones de login **OK `#066798`** / **Cancelar+Ayuda `#c5c8cd`**.
+Desde la versión 2.0 todos los temas comparten una **base común** (`andesti_base`) y cada
+tema solo aporta su paleta (unas 10 líneas de tokens CSS), su `preference.zul`, los `.zul`
+que el core busca por nombre de tema y sus imágenes.
 
 ---
 
-## 2. Generar los .jar (para subir por Felix)
+## 1. Catálogo
 
-Requiere `jar` del JDK (ya disponible en el servidor de iDempiere).
+| Tema (`ZK_THEME`) | Marca (`--at-brand`) | Fuerte (`--at-strong`) | Notas |
+|---|---|---|---|
+| `andesti_teal`       | `#27b1ae` | `#137573` | turquesa Atlas (default de la base) |
+| `andesti_orange`     | `#ed7132` | `#b4511c` | naranja |
+| `andesti_platinum`   | `#6096ba` | `#274c77` | azul acero |
+| `andesti_charcoal`   | `#595959` | `#3a3a3a` | monocromo |
+| `andesti_almond`     | `#b08968` | `#7f5a3a` | cálido tierra |
+| `andesti_red`        | `#f94144` | `#b3262a` | rojo |
+| `andesti_dosportres` | `#f3a683` | `#2c3e50` | cliente Dos por Tres: acento coral, radio 8 px |
 
-```powershell
-$base='C:\app\sources\plugin\temas'
-$bundles='teal','orange','platinum','charcoal','almond','red'
-foreach($n in $bundles){
-  $b="org.andesti.zk.theme.$n"
-  Push-Location "$base\$b"
-  jar cfm "$base\$($b)_1.0.0.jar" META-INF\MANIFEST.MF metainfo web
-  Pop-Location
-}
+`--at-brand` se usa en la línea de acento de la barra superior, subrayado de pestañas y barra
+de la fila seleccionada. `--at-strong` es un tono más oscuro del mismo color con contraste AA
+sobre blanco: botones primarios, links y texto seleccionado.
+
+## 2. Diseño (v2.0)
+
+- Fuente **Inter** empaquetada en el jar (woff2, subsets latin y latin-ext). No depende de internet.
+- Texto base **13 px** en todas las pantallas (14/15 px en monitores grandes), etiquetas 12 px
+  en gris `#5b6b7b` (contraste ≥ 4,5:1).
+- Barra superior **blanca y plana** con línea de acento de 3 px del color del tema; logo a color.
+- Campos editables blancos con borde fino y radio 6 px; bloqueados en gris; obligatorios con
+  tinte suave; foco con anillo del color del tema.
+- Botones con jerarquía: **primario** (OK, Guardar, Nuevo, Acción del documento) en `--at-strong`;
+  **secundario** (Cancelar, Ignorar, Ayuda, Reiniciar) blanco con borde; **destructivo** (Eliminar)
+  en rojo.
+- Grillas: cabecera gris claro, filas de 32 px, zebra suave, fila seleccionada con barra lateral.
+- Login de pantalla partida (imagen a la izquierda, formulario con etiquetas sobre el campo).
+
+## 3. Estructura
+
+```
+web/theme/
+  andesti_base/                 <- compartido (NO es un tema seleccionable)
+    css/base.css.dsp            tokens por defecto + variables --zk-* del core + includes
+    css/andesti.css.dsp         capa de diseño AndesTI (solo usa tokens --at-*)
+    css/fragment/*.css.dsp      fragments del core iDempiere 13 (iceblue_c), sin cambios de color
+    fonts/Inter-*.woff2
+    images/login-side.jpg       imagen lateral del login (una sola copia)
+    zul/desktop/header.zul      cabecera con logo del tenant
+    zul/login/*.zul             paneles del login; login-top.zul trae el logo/favicon del tenant
+    zul/calendar/*              divtab, divarrow, calendar.css
+  andesti_<paleta>/
+    css/theme.css.dsp           include de la base + tokens --at-* de la paleta
+    css/fragment/custom.css.dsp hook para ajustes del cliente (siempre incluido al final)
+    css/theme{ie,moz,saf}.css.dsp
+    preference.zul              registra el nombre del tema
+    zul/desktop/desktop.zul     -> incluye header.zul de la base
+    zul/login/login.zul         -> incluye los paneles de la base
+    zul/calendar/*.zul          -> macros/css de la base
+    zul/dashboard/*.zul         copias del core
+    images/                     iconos del core + header-logo.png, login-logo.png, icon.png
 ```
 
-(En Linux es el mismo comando `jar` desde dentro de cada carpeta del bundle.)
+Las carpetas `images/` de cada tema se mantienen porque iDempiere resuelve los iconos como
+`~./theme/{ZK_THEME}/images/...`. Con `ZK_THEME_USE_FONT_ICON_FOR_IMAGE = Y` casi no se usan.
 
----
+## 4. Generar el .jar
 
-## 3. Instalar en Apache Felix Web Console
+```bash
+./build.sh            # -> dist/org.andesti.zk.themes_<version>.jar
+```
 
-1. **Bundles → Install/Update** → subir el `.jar` del tema.
-2. Queda como **Fragment / Resolved** (los fragments NO van a "Active" — es normal).
-3. **Refresh Packages** sobre el bundle host `org.adempiere.ui.zk`.
-   > Aviso: esto desconecta a los usuarios conectados y fuerza recarga.
+En Windows (PowerShell), desde la raíz del repo:
 
-> Alternativa (directorio explotado, imágenes reemplazables por FileZilla):
-> copiar la **carpeta** del bundle a `plugins/` e instalar con
-> `reference:file:/opt/idelumens/plugins/org.andesti.zk.theme.teal`.
+```powershell
+jar --create --file org.andesti.zk.themes_2.0.0.jar --manifest META-INF\MANIFEST.MF metainfo web
+```
 
----
+## 5. Instalar en Apache Felix Web Console
 
-## 4. Activar un tema
+1. **Bundles → Install/Update** → subir el `.jar`.
+2. Queda como **Fragment / Resolved** (los fragments no pasan a *Active*; es normal).
+3. **Refresh Packages** sobre el host `org.adempiere.ui.zk`.
+   > Desconecta a los usuarios conectados y fuerza recarga.
 
-System Configurator → clave **`ZK_THEME`** = nombre del tema, p. ej. `andesti_teal`.
-- Nivel **System** → afecta a todos los clientes.
-- Nivel **Cliente** → ese tenant usa ese tema (otros siguen con el suyo / el default).
+Alternativa como directorio explotado (imágenes reemplazables por FTP): copiar la carpeta del
+repo a `plugins/` e instalar con `reference:file:/ruta/plugins/org.andesti.zk.themes`.
 
-Luego: cerrar sesión + Ctrl+F5 (o ventana de incógnito). Si la primera vez no toma,
-correr **Reinicia Cache**.
+## 6. Activar un tema
 
----
+System Configurator → `ZK_THEME` = nombre del tema, p. ej. `andesti_teal`.
+- Nivel **System** → todos los clientes.
+- Nivel **Cliente** → ese tenant usa ese tema; los demás siguen con el suyo o el default.
 
-## 5. Imágenes (logo, favicon, panel del login)
+Luego cerrar sesión y recargar con Ctrl+F5. Si no toma, ejecutar **Reinicia Cache**.
+Si `ZK_THEME` apunta a un tema inexistente, iDempiere cae a `iceblue_c`.
 
-Cada tema trae imágenes por defecto en `web/theme/{tema}/images/`. Se pueden
-**sobrescribir por configuración** (sin tocar el jar) poniendo una URL en SysConfig;
-si la clave está vacía, usa la imagen del directorio.
+## 7. Imágenes y logos
 
-| Imagen | SysConfig | Notas |
+| Imagen | Cómo se define | Notas |
 |---|---|---|
-| Logo del topbar | `ZK_LOGO_SMALL` | usar PNG **claro/blanco** (el topbar es oscuro) |
-| Logo del login (formulario) | `ZK_LOGO_LARGE` | |
-| Favicon (pestaña) | `ZK_BROWSER_ICON` | |
-| Imagen lateral del login | `ZK_LOGIN_SIDE_IMAGE` | imagen vertical, se recorta a `cover` |
+| Logo del topbar | Logo de la Organización (AD_OrgInfo), si no Logo Web / Logo del Cliente; si no, `ZK_LOGO_SMALL`; si no, `images/header-logo.png` del tema | Ahora puede ser a color (barra blanca) |
+| Logo del login | Logo / Logo Web del Grupo Empresarial System; si no, `ZK_LOGO_LARGE`; si no, `images/login-logo.png` | |
+| Favicon | Logo Web / Logo del Grupo Empresarial System; si no, `ZK_BROWSER_ICON`; si no, `images/icon.png` | |
+| Imagen lateral del login | SysConfig `ZK_LOGIN_SIDE_IMAGE` (URL o `data:`); si no, `andesti_base/images/login-side.jpg` | vertical, se recorta a `cover` |
+| Fondo de la barra superior | SysConfig `ZK_DESKTOP_HEADER_BACKGROUND_COLOR` | default blanco |
 
-> La URL puede ser externa, una imagen servida por iDempiere, o un `data:` URI
-> (base64) para no depender de hosting. Vacío = imagen del tema.
+## 8. Agregar una paleta nueva
 
-Si en cambio instalaste como **directorio explotado**, también puedes reemplazar
-los archivos `images/header-logo.png`, `login-logo.png`, `icon.png`, `login-side.png`
-directamente por FileZilla.
-
----
-
-## 6. Agregar una paleta nueva
-
-1. Copiar el bundle `org.andesti.zk.theme.teal` como base.
-2. Renombrar carpeta `web/theme/andesti_teal` → `web/theme/andesti_<nuevo>` y actualizar
-   las referencias `andesti_teal` en `.zul` / `.dsp`.
-3. Hacer un *swap* de color por rol (primario, chrome, dark, fondo, header, borde,
-   muted, soft, hover, selección, acento) y fijar el gradiente del topbar.
-4. Actualizar `META-INF/MANIFEST.MF` (Bundle-SymbolicName, Bundle-Name) y
-   `metainfo/zk/lang-addon.xml` (addon-name + javascript-module únicos).
-   ⚠️ **El `lang-addon.xml` NO debe tener `<!DOCTYPE ...>`** — el parser XML de ZK v13
-   (disallow-doctype-decl=true) lo rechaza y el webapp `/webui` no arranca (bucle de
-   arranque). Va directo de `<?xml?>` a `<language>`.
+1. Copiar `web/theme/andesti_teal` como `web/theme/andesti_<nuevo>`.
+2. En `preference.zul` cambiar `"andesti_teal"` por `"andesti_<nuevo>"` (es la única referencia
+   al nombre; los `.zul` apuntan a `andesti_base`).
+3. En `css/theme.css.dsp` ajustar los 7 tokens. Regla: `--at-strong` debe tener contraste ≥ 4,5:1
+   sobre blanco; `--at-soft` / `--at-hover` / `--at-tint` son el mismo tono a ~15 %, ~8 % y ~4 %.
+4. Agregar el `javascript-module` en `metainfo/zk/lang-addon.xml`.
+   ⚠️ El `lang-addon.xml` **no debe tener `<!DOCTYPE>`**: el parser de ZK v13 lo rechaza y
+   `/webui` no arranca.
 5. Activar con `ZK_THEME = andesti_<nuevo>`.
 
----
+## 9. Personalizar
 
-## Notas
-
-- No reemplaza el tema del core: `ZK_THEME` solo *selecciona* qué carpeta de tema usar.
-- Si `ZK_THEME` apunta a un tema inexistente/roto, iDempiere cae a `iceblue_c`.
-- Los botones del login (`#066798` / `#c5c8cd`) son iguales en todos los temas.
-- Personalizaciones del tema viven en `web/theme/{tema}/css/fragment/custom.css.dsp`
-  (hook oficial v13, incluido al final → gana la cascada).
+- Cambios de diseño para todos los temas: `andesti_base/css/andesti.css.dsp`.
+- Cambios de un solo cliente: `andesti_<tema>/css/fragment/custom.css.dsp` (gana la cascada).
+- Variables del core (`--zk-*`) se derivan de los tokens en `base.css.dsp`; si un componente del
+  core sale con un color raro, buscar ahí la variable antes de agregar reglas con `!important`.
+- iDempiere 13 también permite una hoja de estilo extra por tenant/rol/usuario desde la ventana
+  **Theme Variation** (`AD_UserDefTheme`), útil para retoques sin redeploy.
