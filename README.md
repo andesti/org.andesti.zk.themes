@@ -105,7 +105,7 @@ Requiere un JDK 17 o superior. El resultado queda en `dist/`.
 En PowerShell:
 
 ```powershell
-jar --create --file org.andesti.zk.themes_2.1.0.jar --manifest META-INF\MANIFEST.MF metainfo web zul LICENSE
+jar --create --file org.andesti.zk.themes_2.1.1.jar --manifest META-INF\MANIFEST.MF metainfo web zul LICENSE
 ```
 
 ## Qué se adaptó de Soropeza Theme

@@ -94,7 +94,7 @@ Las carpetas `images/` de cada tema se mantienen porque iDempiere resuelve los i
 En Windows (PowerShell), desde la raíz del repo:
 
 ```powershell
-jar --create --file org.andesti.zk.themes_2.1.0.jar --manifest META-INF\MANIFEST.MF metainfo web zul LICENSE
+jar --create --file org.andesti.zk.themes_2.1.1.jar --manifest META-INF\MANIFEST.MF metainfo web zul LICENSE
 ```
 
 ## 5. Instalar en Apache Felix Web Console

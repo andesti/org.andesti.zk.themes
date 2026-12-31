@@ -506,14 +506,17 @@ input[type="radio"]:checked:before { background-color: var(--at-fill); }
 .login-box-footer .confirm-panel, .login-box-footer-pnl { width: 100% !important; margin: 0; padding-top: 22px !important; }
 .login-box-footer .confirm-panel { display: flex; align-items: center; gap: 10px; width: 100% !important; box-sizing: border-box; }
 .login-box-footer .confirm-panel-right, .login-box-footer .confirm-panel-left { float: none; display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-.login-box-footer .confirm-panel-left:empty { display: none; }
+.login-box-footer .confirm-panel-left:empty, .login-box-footer .confirm-panel-center:empty { display: none; }
+<%-- botones centrados bajo el formulario, alineados con el logo --%>
+.login-box-footer .confirm-panel, .login-box-footer .confirm-panel-right { justify-content: center; padding-left: 0 !important; padding-right: 0 !important; }
+.login-box-footer .confirm-panel-right > .z-hlayout-inner { padding-right: 0 !important; }
 .login-btn, .login-btn.z-button { height: 40px; min-height: 40px; padding: 0 20px !important; border-radius: var(--at-radius) !important; font-size: 14px; font-weight: 600; }
 <%-- el boton OK va ancho y con el texto de su tooltip (idioma del usuario) junto al icono --%>
 .login-btn.btn-ok.z-button, .login-btn.z-button:has(.z-icon-Ok) { flex: 1 1 auto; min-width: 140px; justify-content: center; }
 .login-btn.btn-cancel.z-button, .login-btn.z-button:has(.z-icon-Cancel) { flex: 0 0 auto; white-space: nowrap; }
 <%-- si el boton OK viene solo con icono, se agrega el texto de su tooltip (vacio si no lo tiene) --%>
 .login-btn.btn-ok.z-button::after, .login-btn.z-button:has(.z-icon-Ok)::after { content: attr(title); margin-left: 8px; font-size: 14px; font-weight: 600; color: #fff; }
-.login-btn.z-button:has(.z-icon-Help), .login-btn.btn-help.z-button { width: 40px; min-width: 40px; padding: 0 !important; justify-content: center; }
+.login-btn.z-button:has(.z-icon-Help), .login-btn.btn-help.z-button { width: auto; min-width: 40px; padding: 0 12px !important; justify-content: center; white-space: nowrap; }
 .login-box-footer .login-btn.btn-ok.z-button, .login-btn.z-button:has(.z-icon-Ok) {
 	background: var(--at-fill) !important; background-image: none !important; color: #fff !important; border: 1px solid transparent !important;
 }
