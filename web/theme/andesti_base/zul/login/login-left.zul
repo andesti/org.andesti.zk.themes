@@ -2,12 +2,89 @@
 <!--
   Panel izquierdo del login (compartido): imagen a pantalla completa
   (CSS .login-west-panel, SysConfig ZK_LOGIN_SIDE_IMAGE) con un pie de marca.
+
+  Textos: mensajes ANDESTI_LoginTitle y ANDESTI_LoginSubtitle (ventana Message, traducibles).
+  Si no existen se usa el texto por defecto; si el texto es "-", ese elemento se oculta.
+  Siguen al idioma elegido en el login. Se leen de la base en cada carga (sin Reinicia Cache).
 -->
 <zk>
-	<div sclass="login-brand-panel">
-		<div sclass="login-brand-content">
-			<div sclass="login-brand-tagline">Aumenta la productividad de tu empresa.</div>
-			<div sclass="login-brand-sub">ERP iDempiere · implementado y soportado por AndesTI</div>
+<zscript><![CDATA[
+	org.zkoss.zk.ui.Component andestiFind(org.zkoss.zk.ui.Component c, String id) {
+		if (id.equals(c.getId()))
+			return c;
+		for (Object child : c.getChildren()) {
+			org.zkoss.zk.ui.Component found = andestiFind((org.zkoss.zk.ui.Component) child, id);
+			if (found != null)
+				return found;
+		}
+		return null;
+	}
+	org.zkoss.zk.ui.Component andestiFindInPage(org.zkoss.zk.ui.Page pg, String id) {
+		for (Object root : pg.getRoots()) {
+			org.zkoss.zk.ui.Component found = andestiFind((org.zkoss.zk.ui.Component) root, id);
+			if (found != null)
+				return found;
+		}
+		return null;
+	}
+	String andestiLoginLanguage(org.zkoss.zk.ui.Page pg) {
+		org.zkoss.zk.ui.Component lst = andestiFindInPage(pg, "lstLanguage");
+		if (lst instanceof org.zkoss.zul.Combobox) {
+			org.zkoss.zul.Comboitem item = ((org.zkoss.zul.Combobox) lst).getSelectedItem();
+			if (item != null && item.getValue() != null)
+				return item.getValue().toString();
+		}
+		return org.compiere.util.Language.getAD_Language(org.zkoss.util.Locales.getCurrent());
+	}
+	void andestiSetText(org.zkoss.zk.ui.Component label, String key, String lang, String def) {
+		String text = null;
+		try {
+			// directo a la base: Msg registraria "NOT found" en cada carga si el mensaje no existe
+			text = org.compiere.util.DB.getSQLValueStringEx(null, "SELECT COALESCE(t.MsgText, m.MsgText) FROM AD_Message m"
+				+ " LEFT JOIN AD_Message_Trl t ON (t.AD_Message_ID=m.AD_Message_ID AND t.IsActive='Y' AND t.AD_Language=?)"
+				+ " WHERE m.Value=? AND m.IsActive='Y'", new Object[] { lang, key });
+		} catch (Exception e) {
+			// se mantiene el texto por defecto
+		}
+		if (text == null || text.trim().length() == 0)
+			text = def;
+		text = text.trim();
+		label.setValue(text);
+		label.setVisible(!"-".equals(text));
+	}
+	void andestiLoginTexts(org.zkoss.zk.ui.Component panel) {
+		org.zkoss.zk.ui.Component title = andestiFind(panel, "andestiLoginTitle");
+		org.zkoss.zk.ui.Component sub = andestiFind(panel, "andestiLoginSubtitle");
+		String lang = andestiLoginLanguage(panel.getPage());
+		boolean es = lang == null || !lang.startsWith("en");
+		andestiSetText(title, "ANDESTI_LoginTitle", lang,
+			es ? "Aumenta la productividad de tu empresa." : "Boost your company's productivity.");
+		andestiSetText(sub, "ANDESTI_LoginSubtitle", lang,
+			es ? "ERP iDempiere · implementado y soportado por AndesTI" : "iDempiere ERP · implemented and supported by AndesTI");
+		andestiFind(panel, "andestiLoginContent").setVisible(title.isVisible() || sub.isVisible());
+	}
+	// el combo de idioma se crea despues de este panel: se engancha en la siguiente vuelta (echoEvent)
+	void andestiLoginHook(org.zkoss.zk.ui.Component panel) {
+		org.zkoss.zk.ui.event.EventListener refresh = new org.zkoss.zk.ui.event.EventListener() {
+			public void onEvent(org.zkoss.zk.ui.event.Event event) {
+				andestiLoginTexts(panel);
+			}
+		};
+		org.zkoss.zk.ui.Component lst = andestiFindInPage(panel.getPage(), "lstLanguage");
+		if (lst != null)
+			lst.addEventListener("onSelect", refresh);
+		org.zkoss.zk.ui.Component user = andestiFindInPage(panel.getPage(), "txtUserId");
+		if (user != null)
+			user.addEventListener("onUserToken", refresh);
+		andestiLoginTexts(panel);
+	}
+]]></zscript>
+	<div id="andestiLoginPanel" sclass="login-brand-panel"
+		onCreate='andestiLoginTexts(self); org.zkoss.zk.ui.event.Events.echoEvent("onAndestiHook", self, null)'
+		onAndestiHook="andestiLoginHook(self)">
+		<div id="andestiLoginContent" sclass="login-brand-content">
+			<div><label id="andestiLoginTitle" sclass="login-brand-tagline"/></div>
+			<div><label id="andestiLoginSubtitle" sclass="login-brand-sub"/></div>
 		</div>
 	</div>
 </zk>

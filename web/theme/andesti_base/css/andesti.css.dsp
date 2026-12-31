@@ -42,11 +42,11 @@
 
 <%-- boton Menu --%>
 .desktop-header .z-button.btn-small, .desktop-header .z-button.btn-small:focus {
-	background: var(--at-strong) !important; background-image: none !important;
+	background: var(--at-fill) !important; background-image: none !important;
 	color: #fff !important; border: 1px solid transparent !important;
 	height: 32px; padding: 0 14px; border-radius: var(--at-radius); font-weight: 500;
 }
-.desktop-header .z-button.btn-small:hover { background: var(--at-strong-hover) !important; }
+.desktop-header .z-button.btn-small:hover { background: var(--at-fill-hover) !important; }
 .desktop-header .z-button.btn-small [class^="z-icon-"], .desktop-header .z-button.btn-small [class^="z-icon-"]:before { color: #fff !important; }
 
 <%-- buscador global --%>
@@ -93,7 +93,7 @@
 }
 .z-tab-selected .z-tab-text, .z-tab-selected .z-tab-content { color: var(--at-strong) !important; font-weight: 600; }
 .desktop-tabbox .z-tab .z-tab-content { padding: 0 14px; line-height: 36px; }
-.desktop-tabbox .z-tab-button [class*="z-icon-"] { color: var(--at-faint); }
+.desktop-tabbox .z-tab-button [class*="z-icon-"] { color: var(--at-muted); }
 .desktop-tabbox .z-tab-button:hover [class*="z-icon-"] { color: var(--at-danger); }
 .z-tabpanels, .z-tabpanel { background: var(--at-surface); border: none; }
 
@@ -241,11 +241,11 @@ input:not([type="checkbox"]):not([type="radio"]):focus, textarea:focus, select:f
 .idempiere-mandatory a { border-color: transparent; }
 
 <%-- checkbox / radio --%>
-input[type="checkbox"], input[type="radio"] { accent-color: var(--at-strong); width: 15px; height: 15px; }
-input[type="checkbox"]:checked, input[type="checkbox"]:indeterminate { background-color: var(--at-strong); border-color: var(--at-strong); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--at-fill); width: 15px; height: 15px; }
+input[type="checkbox"]:checked, input[type="checkbox"]:indeterminate { background-color: var(--at-fill); border-color: var(--at-fill); }
 input[type="checkbox"]:focus { border-color: var(--at-brand); color: var(--at-strong); box-shadow: 0 0 0 3px var(--at-soft); }
 input[type="radio"]:checked { border-color: var(--at-strong); }
-input[type="radio"]:checked:before { background-color: var(--at-strong); }
+input[type="radio"]:checked:before { background-color: var(--at-fill); }
 .z-checkbox-content, .z-radio-content { color: var(--at-text); }
 
 <%-- botones de campo (lupa, zoom, calendario) --%>
@@ -269,10 +269,10 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 .z-combobox-popup, .z-bandbox-popup, .z-datebox-popup, .z-popup, .z-menupopup { border: 1px solid var(--at-border); border-radius: 8px; box-shadow: 0 8px 24px rgba(31,41,51,0.12); }
 
 <%-- calendario --%>
-.z-calendar-selected, .z-calendar-cell-selected, .z-calendar-selected:hover { background: var(--at-strong) !important; color: #fff !important; border-radius: 4px; }
+.z-calendar-selected, .z-calendar-cell-selected, .z-calendar-selected:hover { background: var(--at-fill) !important; color: #fff !important; border-radius: 4px; }
 .z-calendar-today { color: var(--at-strong) !important; font-weight: 600; }
 .z-calendar-cell:hover { background: var(--at-hover); }
-.calendar-box .z-button, [class*="calendar"] .z-button.btn-small, .z-cal-time .z-button { background: var(--at-strong) !important; background-image: none !important; color: #fff !important; border-color: transparent !important; }
+.calendar-box .z-button, [class*="calendar"] .z-button.btn-small, .z-cal-time .z-button { background: var(--at-fill) !important; background-image: none !important; color: #fff !important; border-color: transparent !important; }
 
 <%-- ===== 8. GRILLAS, LISTAS Y ARBOLES ===== --%>
 .z-grid, .z-listbox, .z-tree { border-color: var(--at-border); }
@@ -315,7 +315,7 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 .z-treerow.z-treerow-selected > .z-treecell:first-child { box-shadow: inset 3px 0 0 var(--at-brand); }
 .z-listitem.z-listitem-selected .z-listcell-content, .z-listitem.z-listitem-selected .z-label,
 .z-row.z-row-selected .z-label, .z-treerow.z-treerow-selected .z-treecell-content { color: var(--at-text) !important; }
-.z-listitem-selected .z-listitem-checkbox, .z-listitem .z-listitem-checkbox { accent-color: var(--at-strong); }
+.z-listitem-selected .z-listitem-checkbox, .z-listitem .z-listitem-checkbox { accent-color: var(--at-fill); }
 
 <%-- fila en edicion / resaltada --%>
 .z-grid tbody tr.highlight td.z-cell { background-color: var(--at-soft) !important; }
@@ -346,12 +346,12 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 .z-button.btn-ok, .z-button.btn-save, .z-button.btn-new, .z-button.btn-process, .z-button.btn-refresh,
 .form-button.z-button, .quick-create-button, .image-field-new-btn, .z-button.btn-small.btn-ok,
 .z-button:has(.z-icon-Ok):not(.login-btn), .z-button:has(.z-icon-New):not(.login-btn):not(.z-toolbarbutton) {
-	background: var(--at-strong) !important; background-image: none !important;
+	background: var(--at-fill) !important; background-image: none !important;
 	color: #fff !important; border: 1px solid transparent !important;
 }
 .z-button.btn-ok:hover, .z-button.btn-save:hover, .z-button.btn-new:hover, .z-button.btn-process:hover, .z-button.btn-refresh:hover,
 .form-button.z-button:hover, .quick-create-button:hover, .z-button:has(.z-icon-Ok):not(.login-btn):hover,
-.z-button:has(.z-icon-New):not(.login-btn):not(.z-toolbarbutton):hover { background: var(--at-strong-hover) !important; color: #fff !important; }
+.z-button:has(.z-icon-New):not(.login-btn):not(.z-toolbarbutton):hover { background: var(--at-fill-hover) !important; color: #fff !important; }
 .z-button.btn-ok [class^="z-icon-"]:before, .z-button.btn-save [class^="z-icon-"]:before, .z-button.btn-new [class^="z-icon-"]:before,
 .z-button.btn-process [class^="z-icon-"]:before, .z-button.btn-refresh [class^="z-icon-"]:before,
 .form-button.z-button [class^="z-icon-"]:before, .form-button [class^="z-icon-"],
@@ -442,7 +442,7 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 <%-- ===== 11. MENU Y BUSCADOR GLOBAL ===== --%>
 .z-tree .z-treerow:hover > .z-treecell, .z-tree .z-treerow-over > .z-treecell { background-color: var(--at-hover) !important; }
 .menu-tree-cell, .menu-treecell-cnt, .menu-tree-cell-cnt { line-height: 26px; }
-.global-search-tabpanel .highlight { background-color: #fff3b0; }
+.global-search-tabpanel .highlight { background-color: var(--at-highlight); }
 .global-search-tabpanel .window-name.z-label { color: var(--at-text); }
 .z-menuitem-content, .z-menu-content { color: var(--at-text); }
 .z-menuitem:hover > .z-menuitem-content, .z-menuitem-hover > .z-menuitem-content, .z-menu:hover > .z-menu-content { background: var(--at-hover); color: var(--at-text); }
@@ -460,8 +460,8 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 }
 .login-brand-panel { width: 100%; height: 100%; min-height: 100vh; display: flex; align-items: flex-end; }
 .login-brand-content { width: 100%; padding: 28px 32px; box-sizing: border-box; background: rgba(31,41,51,0.72); color: #fff; }
-.login-brand-tagline { font-size: 20px; font-weight: 600; letter-spacing: -0.2px; }
-.login-brand-sub { font-size: 13px; color: #cbd2d9; margin-top: 4px; }
+.login-brand-content .login-brand-tagline.z-label { color: #fff; font-size: 20px; font-weight: 600; letter-spacing: -0.2px; }
+.login-brand-content .login-brand-sub.z-label { display: inline-block; font-size: 13px; color: #cbd2d9; margin-top: 4px; }
 .login-window .z-center { border-top: 3px solid var(--at-brand); }
 <%-- sin agarraderas ni colapsado del panel de imagen --%>
 .login-window > div > .z-west-splitter, .login-window .z-west-splitter, .login-window .z-west-splitter-button,
@@ -494,7 +494,7 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 .login-field input:not([type="checkbox"]), .login-field .z-combobox-input, .login-field .z-textbox, .login-field .z-datebox-input {
 	height: 36px; padding: 0 12px; font-size: 14px; border: 1px solid var(--at-border-strong) !important; border-radius: var(--at-radius) !important;
 }
-.login-field input[type="checkbox"] { accent-color: var(--at-strong); width: 16px; height: 16px; margin: 0; vertical-align: middle; }
+.login-field input[type="checkbox"] { accent-color: var(--at-fill); width: 16px; height: 16px; margin: 0; vertical-align: middle; }
 .login-field input[type="checkbox"]:focus { box-shadow: 0 0 0 3px var(--at-soft); border-radius: 3px; }
 .login-field .z-checkbox { display: inline-flex; align-items: center; gap: 8px; }
 .login-field .z-checkbox-content, .login-field .z-checkbox-content .z-label { font-size: 13px; color: var(--at-text); }
@@ -515,9 +515,9 @@ input[type="radio"]:checked:before { background-color: var(--at-strong); }
 .login-btn.btn-ok.z-button::after, .login-btn.z-button:has(.z-icon-Ok)::after { content: attr(title); margin-left: 8px; font-size: 14px; font-weight: 600; color: #fff; }
 .login-btn.z-button:has(.z-icon-Help), .login-btn.btn-help.z-button { width: 40px; min-width: 40px; padding: 0 !important; justify-content: center; }
 .login-box-footer .login-btn.btn-ok.z-button, .login-btn.z-button:has(.z-icon-Ok) {
-	background: var(--at-strong) !important; background-image: none !important; color: #fff !important; border: 1px solid transparent !important;
+	background: var(--at-fill) !important; background-image: none !important; color: #fff !important; border: 1px solid transparent !important;
 }
-.login-box-footer .login-btn.btn-ok.z-button:hover, .login-btn.z-button:has(.z-icon-Ok):hover { background: var(--at-strong-hover) !important; }
+.login-box-footer .login-btn.btn-ok.z-button:hover, .login-btn.z-button:has(.z-icon-Ok):hover { background: var(--at-fill-hover) !important; }
 .login-btn.btn-ok.z-button .z-icon-Ok:before, .login-btn.z-button:has(.z-icon-Ok) [class^="z-icon-"]:before { color: #fff !important; }
 .login-btn.btn-cancel.z-button, .login-btn.z-button:has(.z-icon-Cancel) {
 	background: var(--at-surface) !important; background-image: none !important; color: var(--at-text-2) !important; border: 1px solid var(--at-border-strong) !important;

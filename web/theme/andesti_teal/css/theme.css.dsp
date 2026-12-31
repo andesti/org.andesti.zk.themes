@@ -15,5 +15,8 @@
 	--at-radius: 6px;
 }
 
+<%-- Acento por SysConfig ANDESTI_THEME_ACCENT_COLOR (opcional) --%>
+<c:include page="~./theme/andesti_base/css/accent.css.dsp" />
+
 <%-- Ajustes propios del cliente (hook oficial v13, siempre incluido) --%>
 <c:include page="fragment/custom.css.dsp" />
