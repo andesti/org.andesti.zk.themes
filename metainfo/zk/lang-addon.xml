@@ -2,12 +2,14 @@
 <language>
 	<addon-name>andesti_themes</addon-name>
 	<language-name>xul/html</language-name>
-	<javascript-module name="andesti.theme.base"       version="202611160000" />
-	<javascript-module name="andesti.theme.teal"       version="202611160000" />
-	<javascript-module name="andesti.theme.orange"     version="202611160000" />
-	<javascript-module name="andesti.theme.platinum"   version="202611160000" />
-	<javascript-module name="andesti.theme.charcoal"   version="202611160000" />
-	<javascript-module name="andesti.theme.almond"     version="202611160000" />
-	<javascript-module name="andesti.theme.red"        version="202611160000" />
-	<javascript-module name="andesti.theme.dosportres" version="202611160000" />
+	<javascript-module name="andesti.theme.base"       version="202612310000" />
+	<javascript-module name="andesti.theme.teal"       version="202612310000" />
+	<javascript-module name="andesti.theme.orange"     version="202612310000" />
+	<javascript-module name="andesti.theme.platinum"   version="202612310000" />
+	<javascript-module name="andesti.theme.charcoal"   version="202612310000" />
+	<javascript-module name="andesti.theme.almond"     version="202612310000" />
+	<javascript-module name="andesti.theme.red"        version="202612310000" />
+	<javascript-module name="andesti.theme.dosportres" version="202612310000" />
+	<!-- boton claro/oscuro y densidad; solo actua con temas andesti_*. Subir ?v= al cambiar el .js -->
+	<javascript src="~./js/andesti/theme-switch.js?v=2.1.0" />
 </language>

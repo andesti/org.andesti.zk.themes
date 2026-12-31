@@ -30,6 +30,8 @@
 	--at-brand: #27b1ae;          <%-- color de marca: linea de acento, subrayados, barras --%>
 	--at-strong: #137573;         <%-- color fuerte: botones primarios, links, texto seleccionado (AA sobre blanco) --%>
 	--at-strong-hover: #0f5f5d;
+	--at-fill: var(--at-strong);             <%-- relleno con texto blanco (botones, marcas); en oscuro difiere de --at-strong --%>
+	--at-fill-hover: var(--at-strong-hover);
 	--at-soft: #d5f0ef;           <%-- fondo de seleccion / anillo de foco --%>
 	--at-hover: #ecf8f7;          <%-- hover de filas, menus, botones de barra --%>
 	--at-tint: #f4fafa;           <%-- zebra --%>
@@ -50,15 +52,24 @@
 	--at-danger-soft: #fdd9da;
 	--at-danger-border: #f0b9a9;
 	--at-mandatory-bg: #fff7f5;
+	--at-success: #067647;
+	--at-success-soft: #ecfdf3;
+	--at-warning: #b54708;
+	--at-warning-soft: #fffaeb;
+	--at-highlight: #fff3b0;
+	--at-tooltip-bg: #1f2933;     <%-- globos: siempre oscuros con texto blanco --%>
 	--at-font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
 	<%-- ---- Variables del core ZK / iDempiere 13, derivadas de los tokens ---- --%>
 	--zk-base-font-size: 13px;
 	--zk-base-title-font-family: var(--at-font);
 	--zk-base-content-font-family: var(--at-font);
-	--zk-color-primary: var(--at-strong);
+	--zk-scrollbar-background-color: transparent;
+	--zk-scrollbar-bar-background-color: var(--at-border-strong);
+	--zk-scrollbar-bar-hover-background: var(--at-faint);
+	--zk-color-primary: var(--at-fill);
 
-	--zk-mask-background-color: #FFFFFF;
+	--zk-mask-background-color: var(--at-surface);
 	--zk-mesh-cell-focus-box-shadow-color: transparent;
 	--zk-toolbar-button-background-color: transparent;
 	--zk-toolbar-button-checked-color: var(--at-strong);
@@ -75,7 +86,7 @@
 	--zk-mobile-font-size: 15px;
 
 	--zk-attachment-drag-border-color: var(--at-brand);
-	--zk-frozen-background-color: white;
+	--zk-frozen-background-color: var(--at-surface);
 
 	--zk-adwindow-status-background-color: var(--at-surface);
 	--zk-adwindow-docstatus-error-color: var(--at-danger);
@@ -90,7 +101,7 @@
 	--zk-appmenu-link-hover-background-color: var(--at-hover);
 	--zk-appmenu-link-hover-color: var(--at-text);
 	--zk-appmenu-search-toggle-border-color: var(--at-border-strong);
-	--zk-appmenu-highlight-background-color: #fff3b0;
+	--zk-appmenu-highlight-background-color: var(--at-highlight);
 
 	--zk-borderlayout-collapsed-hover-shadow-color: rgba(0,0,0,0.08);
 	--zk-borderlayout-slide-shadow-color: rgba(0,0,0,0.12);
@@ -178,7 +189,7 @@
 	--zk-gadget-performance-indicator-border-color: var(--at-border);
 	--zk-gadget-performance-title-background-color: var(--at-surface-muted);
 	--zk-gadget-favorite-button-border-color: var(--at-border-strong);
-	--zk-gadget-help-popup-background-color: var(--at-text);
+	--zk-gadget-help-popup-background-color: var(--at-tooltip-bg);
 	--zk-gadget-help-popup-text-color: white;
 
 	--zk-grid-header-background-color: var(--at-surface-muted);
@@ -234,7 +245,7 @@
 	--zk-menu-tree-disabled-border-color: var(--at-border);
 
 	--zk-parameter-process-bottom-border-color: var(--at-border);
-	--zk-parameter-process-placeholder-color: white;
+	--zk-parameter-process-placeholder-color: var(--at-surface);
 
 	--zk-setup-wizard-finished-background-color: #cdeedc;
 	--zk-setup-wizard-skipped-background-color: #e6f4ea;
@@ -367,3 +378,6 @@ table.z-vbox > tbody > tr > td > table {
 
 <%-- Capa AndesTI: diseño moderno (estructura, tipografia, componentes) --%>
 <c:include page="~./theme/andesti_base/css/andesti.css.dsp" />
+
+<%-- Componentes: formularios, grillas, login, gadgets y densidad --%>
+<c:include page="~./theme/andesti_base/css/components.css.dsp" />
