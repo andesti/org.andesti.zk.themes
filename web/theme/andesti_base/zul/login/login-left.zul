@@ -6,6 +6,9 @@
   Textos: mensajes ANDESTI_LoginTitle y ANDESTI_LoginSubtitle (ventana Message, traducibles).
   Si no existen se usa el texto por defecto; si el texto es "-", ese elemento se oculta.
   Siguen al idioma elegido en el login. Se leen de la base en cada carga (sin Reinicia Cache).
+
+  Textos por AD_Message adaptados de Soropeza Theme for iDempiere (https://github.com/sergioropeza/com.soropeza.theme)
+  Copyright (C) Sergio Oropeza - GPL-2.0-or-later. Modificado por AndesTI.
 -->
 <zk>
 <zscript><![CDATA[
