@@ -1,7 +1,8 @@
 <%@ page contentType="text/css;charset=UTF-8" %>
 <%@ taglib uri="http://www.zkoss.org/dsp/web/core" prefix="c" %>
 <%@ taglib uri="http://www.idempiere.org/dsp/web/util" prefix="u" %>
-<%-- Variante oscura de accent.css.dsp (mismo SysConfig y misma validacion) --%>
+<%-- Variante oscura de accent.css.dsp (mismo SysConfig y misma validacion).
+     Tecnica de validacion adaptada de Soropeza Theme (Copyright (C) Sergio Oropeza, GPL-2.0-or-later). --%>
 <c:set var="atAccent" value="${c:trim(u:sysConfig('ANDESTI_THEME_ACCENT_COLOR', ''))}"/>
 <c:set var="atAccentOk" value="${c:startsWith(atAccent, '#') and (c:length(atAccent) == 7 or c:length(atAccent) == 4)}"/>
 <c:if test="${atAccentOk}"><c:forEach var="i" begin="1" end="${c:length(atAccent) - 1}"><c:if test="${c:indexOf('0123456789abcdefABCDEF', c:substring(atAccent, i, i + 1)) < 0}"><c:set var="atAccentOk" value="${false}"/></c:if></c:forEach></c:if>
